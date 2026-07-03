@@ -1,0 +1,49 @@
+<div class="staff-container">
+
+    <h2>Welcome {{ staff?.name }}</h2>
+
+    <h3>Assigned Shifts</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @for (shift of staff?.shifts; track $index) {
+
+                <tr>
+
+                    <td>{{ shift.day }}</td>
+
+                    <td>{{ shift.startTime }}</td>
+
+                    <td>{{ shift.endTime }}</td>
+
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <div class="buttons">
+
+        <button (click)="markAttendance()">
+            Mark Attendance
+        </button>
+
+        <button (click)="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</div>

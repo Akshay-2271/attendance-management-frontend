@@ -1,0 +1,103 @@
+<div class="roster-container">
+    <div class="roster-table">
+
+        <h2>Staff Roster</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                    <th>Shift</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (staff of rosterStaffList; track staff.id) {
+                    <tr>
+                        <td>{{ staff.name }}</td>
+                        <td>{{ staff.email }}</td>
+                        <td>{{ staff.designation }}</td>
+
+                        <td>
+                            @for (shift of staff.shifts; track $index) {
+                                <div>
+                                    {{ shift.day }}
+                                    {{ shift.startTime }} - {{ shift.endTime }}
+                                </div>
+                            }
+                        </td>
+
+                        <td class="action-column">
+                            <button class="edit-btn" (click)="editStaff(staff)">
+                                Edit
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @if(showEditForm){
+
+            <div class="edit-form">
+            
+                <h2>Edit Staff</h2>
+            
+                <label>Name</label>
+            
+                <input
+                    type="text"
+                    [(ngModel)]="selectedStaff!.name">
+            
+                <label>Email</label>
+            
+                <input
+                    type="email"
+                    [(ngModel)]="selectedStaff!.email">
+            
+                <label>Designation</label>
+            
+                <input
+                    type="text"
+                    [(ngModel)]="selectedStaff!.designation">
+
+                <h3>Edit Shifts</h3>
+
+                @for (shift of selectedStaff!.shifts; track $index) {
+                
+                    <div class="shift-row">
+                    
+                        <h4>{{ shift.day }}</h4>
+                    
+                        <label>Start Time</label>
+                    
+                        <input
+                            type="time"
+                            [(ngModel)]="shift.startTime">
+                    
+                        <label>End Time</label>
+                    
+                        <input
+                            type="time"
+                            [(ngModel)]="shift.endTime">
+                    
+                    </div>
+                
+                }
+                
+
+                <button (click)="updateStaff()">
+                
+                    Update
+                
+                </button>
+            
+            </div>
+
+}
+
+    </div>
+</div>

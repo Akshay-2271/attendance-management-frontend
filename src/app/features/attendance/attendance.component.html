@@ -1,0 +1,108 @@
+<div class="attendance-container">
+
+    @if(isStaff){
+
+    <h2>Mark Attendance</h2>
+
+    <webcam
+        [trigger]="trigger"
+        (imageCapture)="handleImage($event)">
+    </webcam>
+
+    <br>
+
+    <button (click)="triggerSnapShot()">
+        Capture Image
+    </button>
+
+    @if(webcamImage){
+
+        <div class="preview">
+
+            <h3>Preview</h3>
+
+            <img
+                [src]="webcamImage.imageAsDataUrl"
+                width="300">
+
+        </div>
+
+    }
+
+    <br>
+
+    <button (click)="markAttendance()">
+        Mark Attendance
+    </button>
+
+    }
+
+    @if(isManager){
+
+    <h2>Attendance Records</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Staff Name</th>
+
+                <th>Date & Time</th>
+
+                <th>Captured Image</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @for(attendance of attendanceList; track attendance.id){
+
+            <tr>
+
+                <td>{{attendance.staffName}}</td>
+
+                <td>{{attendance.timestamp}}</td>
+
+                <td>
+
+                    <img
+                        [src]="attendance.image"
+                        class="attendance-image">
+
+                </td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    }
+
+    @if(successMessage){
+
+        <p class="success">
+
+            {{successMessage}}
+
+        </p>
+
+    }
+
+    @if(errorMessage){
+
+        <p class="error">
+
+            {{errorMessage}}
+
+        </p>
+
+    }
+
+</div>
